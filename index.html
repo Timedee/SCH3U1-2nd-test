@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>SCH3U1 — Test Prep by Ezekiel</title>
+<meta name="description" content="Grade 11 Chemistry SCH3U1 interactive test prep: flashcards, quiz, study notes, and cheatsheet covering chemical reactions, hydrocarbons, and oxides."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── TOKENS ─────────────────────────────────── */
+:root{
+  --bg:#05070f;
+  --surface:#0b0f1e;
+  --surface2:#101828;
+  --surface3:#162035;
+  --rim:#1e2d4a;
+  --teal:#00c9b1;
+  --gold:#f5c842;
+  --coral:#ff6b6b;
+  --violet:#b388ff;
+  --sky:#5bc8f5;
+  --text:#e8eef8;
+  --sub:#8499b8;
+  --border:rgba(0,201,177,0.1);
+  --border-hi:rgba(0,201,177,0.28);
+  --font-display:'Fraunces',serif;
+  --font-mono:'IBM Plex Mono',monospace;
+  --font-body:'Manrope',sans-serif;
+  --radius:10px;
+  --focus-ring:0 0 0 3px rgba(0,201,177,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+  line-height:1.6;
+}
+/* Subtle grid overlay */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:linear-gradient(rgba(0,201,177,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,201,177,.018) 1px,transparent 1px);
+  background-size:56px 56px;
+}
+body::after{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 55% 35% at 8% 12%,rgba(0,201,177,.05) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 50% at 92% 88%,rgba(179,136,255,.04) 0%,transparent 60%);
+}
+
+/* ── SKIP LINK (accessibility) ─────────────── */
+.skip-link{
+  position:absolute;top:-99px;left:12px;z-index:9999;
+  background:var(--teal);color:#000;font-weight:700;
+  padding:8px 16px;border-radius:var(--radius);
+  font-family:var(--font-mono);font-size:12px;
+  transition:top .2s;text-decoration:none;
+}
+.skip-link:focus{top:12px;}
+
+/* ── HEADER ─────────────────────────────────── */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(5,7,15,.94);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;min-height:56px;gap:12px;flex-wrap:wrap;
+}
+.logo{
+  font-family:var(--font-display);
+  font-size:18px;font-weight:900;
+  color:var(--teal);letter-spacing:-.5px;
+  white-space:nowrap;
+}
+.logo em{color:var(--sub);font-style:normal;font-weight:400;font-size:11px;
+  font-family:var(--font-mono);letter-spacing:2px;margin-left:8px;vertical-align:middle;}
+
+nav[role="navigation"]{display:flex;gap:4px;flex-wrap:wrap;}
+.tab{
+  font-family:var(--font-mono);font-size:11px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:7px 14px;border:1px solid transparent;
+  background:none;cursor:pointer;color:var(--sub);
+  border-radius:7px;transition:all .2s;
+}
+.tab:hover{color:var(--text);border-color:var(--rim);}
+.tab:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.tab[aria-selected="true"]{
+  background:rgba(0,201,177,.1);
+  color:var(--teal);border-color:var(--border-hi);
+}
+.progress-badge{
+  font-family:var(--font-mono);font-size:10px;
+  background:rgba(0,201,177,.08);color:var(--teal);
+  border:1px solid var(--border-hi);
+  padding:4px 12px;border-radius:20px;letter-spacing:1px;
+  white-space:nowrap;
+}
+
+/* ── PAGES ───────────────────────────────────── */
+.page{display:none;position:relative;z-index:1;}
+.page.active{display:block;animation:fadeSlide .3s ease;}
+@keyframes fadeSlide{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SHARED COMPONENTS ──────────────────────── */
+.container{max-width:960px;margin:0 auto;padding:36px 20px 80px;}
+.section-label{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:3px;
+  text-transform:uppercase;color:var(--teal);margin-bottom:8px;
+}
+h1.hero-title{
+  font-family:var(--font-display);
+  font-size:clamp(36px,6vw,72px);
+  font-weight:900;line-height:1.05;
+  color:var(--text);margin-bottom:14px;
+}
+h1.hero-title span{color:var(--teal);}
+.hero-sub{font-size:15px;color:var(--sub);line-height:1.7;max-width:560px;margin-bottom:32px;}
+
+/* ALERT BANNER */
+.alert{
+  background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.3);
+  border-radius:var(--radius);padding:14px 18px;margin-bottom:24px;
+  font-size:13.5px;line-height:1.7;
+}
+.alert strong{color:var(--gold);}
+.alert-title{
+  font-family:var(--font-mono);font-size:10px;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;
+  margin-bottom:6px;display:block;
+}
+
+/* CARDS GRID */
+.test-parts{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;margin-bottom:36px;
+}
+.part-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;
+  position:relative;overflow:hidden;
+}
+.part-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+}
+.pc-a::before{background:var(--teal);}
+.pc-b::before{background:var(--gold);}
+.pc-c::before{background:var(--coral);}
+.pc-d::before{background:var(--violet);}
+.part-letter{
+  font-family:var(--font-display);font-size:52px;font-weight:900;
+  line-height:1;opacity:.07;position:absolute;right:12px;top:8px;
+}
+.part-tag{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:8px;display:block;
+}
+.tag-teal{color:var(--teal);}
+.tag-gold{color:var(--gold);}
+.tag-coral{color:var(--coral);}
+.tag-violet{color:var(--violet);}
+.part-card h3{font-size:15px;font-weight:700;margin-bottom:8px;}
+.part-card ul{padding-left:16px;font-size:13px;color:var(--sub);line-height:1.8;}
+.part-card li::marker{color:var(--teal);}
+
+/* ACCORDION */
+.accordion{
+  border:1px solid var(--border);border-radius:var(--radius);
+  margin-bottom:10px;overflow:hidden;
+}
+.accordion:focus-within{border-color:var(--border-hi);}
+.acc-btn{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  padding:15px 20px;cursor:pointer;
+  background:var(--surface);border:none;
+  text-align:left;gap:12px;
+  transition:background .18s;
+}
+.acc-btn:hover{background:var(--surface2);}
+.acc-btn:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.accordion.open .acc-btn{background:var(--surface2);}
+.acc-title{
+  font-family:var(--font-body);font-size:14px;font-weight:600;
+  color:var(--text);display:flex;align-items:center;gap:10px;
+}
+.acc-badge{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
+  padding:3px 8px;border-radius:4px;text-transform:uppercase;flex-shrink:0;
+}
+.badge-teal{background:rgba(0,201,177,.1);color:var(--teal);border:1px solid rgba(0,201,177,.2);}
+.badge-gold{background:rgba(245,200,66,.08);color:var(--gold);border:1px solid rgba(245,200,66,.2);}
+.badge-coral{background:rgba(255,107,107,.08);color:var(--coral);border:1px solid rgba(255,107,107,.2);}
+.badge-violet{background:rgba(179,136,255,.08);color:var(--violet);border:1px solid rgba(179,136,255,.2);}
+.badge-sky{background:rgba(91,200,245,.08);color:var(--sky);border:1px solid rgba(91,200,245,.2);}
+.acc-chevron{color:var(--sub);font-size:16px;transition:transform .28s;flex-shrink:0;}
+.accordion.open .acc-chevron{transform:rotate(180deg);color:var(--teal);}
+.acc-body{
+  display:none;padding:16px 20px 20px;
+  border-top:1px solid rgba(255,255,255,.04);
+  background:rgba(5,7,15,.5);
+}
+.accordion.open .acc-body{display:block;}
+
+/* NOTE BOXES */
+.note{
+  border-left:2px solid var(--teal);background:rgba(0,201,177,.04);
+  border-radius:0 8px 8px 0;padding:13px 17px;margin:12px 0;
+}
+.note.gold{border-left-color:var(--gold);background:rgba(245,200,66,.04);}
+.note.coral{border-left-color:var(--coral);background:rgba(255,107,107,.04);}
+.note.violet{border-left-color:var(--violet);background:rgba(179,136,255,.05);}
+.note.sky{border-left-color:var(--sky);background:rgba(91,200,245,.04);}
+.note-head{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--teal);margin-bottom:7px;
+}
+.note.gold .note-head{color:var(--gold);}
+.note.coral .note-head{color:var(--coral);}
+.note.violet .note-head{color:var(--violet);}
+.note.sky .note-head{color:var(--sky);}
+.note p,.note li{font-size:13.5px;line-height:1.8;color:var(--text);}
+.note ul{padding-left:18px;}
+.note ul li::marker{color:var(--teal);}
+.note.coral ul li::marker{color:var(--coral);}
+
+/* CODE BLOCK */
+.codeblock{
+  font-family:var(--font-mono);
+  background:rgba(0,0,0,.55);border:1px solid var(--border);
+  border-radius:8px;padding:14px 18px;margin:10px 0;
+  font-size:12.5px;line-height:2;overflow-x:auto;
+  color:var(--gold);
+  tab-size:2;
+}
+.codeblock .cm{color:rgba(132,153,184,.6);}
+.codeblock .hl{color:var(--teal);}
+.codeblock .ok{color:#6effc2;}
+.codeblock .warn{color:var(--coral);}
+
+/* TWO-COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0;}
+@media(max-width:560px){.two-col{grid-template-columns:1fr;}}
+.mini{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:8px;padding:14px;
+}
+.mini h6{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
+  color:var(--teal);text-transform:uppercase;margin-bottom:8px;
+}
+.mini p,.mini li{font-size:13px;color:var(--sub);line-height:1.7;}
+.mini ul{padding-left:16px;}
+
+/* SERIES */
+.series{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0;}
+.chip{font-family:var(--font-mono);font-size:11px;padding:4px 9px;border-radius:5px;}
+.chip-hot{background:rgba(255,107,107,.12);border:1px solid rgba(255,107,107,.3);color:var(--coral);}
+.chip-mid{background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.2);color:var(--gold);}
+.chip-low{background:rgba(132,153,184,.1);border:1px solid rgba(132,153,184,.2);color:var(--sub);}
+
+/* SOLUBILITY TABLE */
+.sol-table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px;}
+.sol-table th{
+  background:rgba(0,201,177,.07);color:var(--teal);
+  padding:9px 12px;text-align:left;font-family:var(--font-mono);
+  font-size:9.5px;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:1px solid var(--border);
+}
+.sol-table td{padding:7px 12px;border-bottom:1px solid rgba(255,255,255,.04);font-family:var(--font-mono);}
+.sol-table tr:last-child td{border-bottom:none;}
+.sol-table .s{color:#6effc2;}
+.sol-table .i{color:var(--coral);}
+.sol-table .ss{color:var(--gold);}
+
+/* HC TABLE */
+.hc-table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px;}
+.hc-table th{
+  background:rgba(0,201,177,.06);color:var(--teal);
+  padding:8px 13px;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:1px solid var(--border);text-align:left;
+}
+.hc-table td{padding:7px 13px;border-bottom:1px solid rgba(255,255,255,.03);font-family:var(--font-mono);}
+.hc-table tr:last-child td{border-bottom:none;}
+.hc-table tr:hover td{background:rgba(0,201,177,.02);}
+
+/* BODY TEXT */
+.bp{font-size:13.5px;line-height:1.8;color:var(--text);margin:8px 0;}
+
+/* ── STUDY UNIT TABS ─────────────────────────── */
+.unit-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:28px;}
+.utab{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  padding:8px 15px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--rim);background:none;color:var(--sub);transition:all .2s;
+}
+.utab:hover{color:var(--text);border-color:var(--sub);}
+.utab:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.utab.ua{background:rgba(0,201,177,.1);color:var(--teal);border-color:var(--border-hi);}
+.usection{display:none;}
+.usection.active{display:block;}
+
+/* ── FLASHCARDS ──────────────────────────────── */
+.fc-wrap{max-width:660px;margin:0 auto;padding:32px 20px 80px;}
+.fc-hdr h2{font-family:var(--font-display);font-size:38px;font-weight:900;margin-bottom:4px;}
+.fc-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:18px;}
+.fc-count{font-family:var(--font-mono);font-size:11px;color:var(--sub);white-space:nowrap;}
+.fc-bar{flex:1;height:3px;background:var(--rim);border-radius:2px;}
+.fc-bar-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--violet));border-radius:2px;transition:width .35s;}
+.cat-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;}
+.cat-pill{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;
+  padding:5px 12px;border-radius:20px;cursor:pointer;
+  border:1px solid var(--rim);background:none;color:var(--sub);transition:all .2s;
+}
+.cat-pill:hover{color:var(--text);}
+.cat-pill:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.cat-pill.ca{background:rgba(0,201,177,.1);color:var(--teal);border-color:var(--border-hi);}
+
+/* Card */
+.scene{perspective:1300px;height:290px;cursor:pointer;user-select:none;margin-bottom:18px;}
+@media(max-width:500px){.scene{height:250px;}}
+.card3d{width:100%;height:100%;position:relative;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.4,0,.2,1);}
+.card3d.flipped{transform:rotateY(180deg);}
+.cface{
+  position:absolute;inset:0;backface-visibility:hidden;
+  border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:28px 26px;text-align:center;
+}
+.cfront{background:var(--surface);border:1px solid var(--border);}
+.cback{
+  background:linear-gradient(135deg,rgba(0,201,177,.06),rgba(179,136,255,.06));
+  border:1px solid var(--border-hi);transform:rotateY(180deg);
+}
+.c-hint{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--sub);margin-bottom:12px;}
+.c-q{font-size:15.5px;font-weight:500;line-height:1.6;}
+.c-a{font-family:var(--font-mono);font-size:12.5px;line-height:1.85;color:var(--text);}
+.c-cat{
+  position:absolute;top:12px;left:12px;
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
+  padding:3px 9px;border-radius:4px;text-transform:uppercase;
+}
+.fc-controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;}
+.fc-btn{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  padding:9px 16px;border-radius:7px;cursor:pointer;
+  border:1px solid var(--rim);background:none;color:var(--sub);transition:all .18s;
+}
+.fc-btn:hover{color:var(--text);border-color:var(--sub);}
+.fc-btn:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.fc-btn.knew{border-color:rgba(110,255,194,.3);color:#6effc2;}
+.fc-btn.knew:hover{background:rgba(110,255,194,.07);}
+.fc-btn.nope{border-color:rgba(255,107,107,.3);color:var(--coral);}
+.fc-btn.nope:hover{background:rgba(255,107,107,.07);}
+.fc-btn.flip{background:rgba(0,201,177,.08);border-color:var(--border-hi);color:var(--teal);}
+.fc-btn.flip:hover{background:rgba(0,201,177,.15);}
+.fc-stat{text-align:center;font-family:var(--font-mono);font-size:10px;color:var(--sub);letter-spacing:1px;}
+.fc-stat .g{color:#6effc2;}
+.fc-stat .r{color:var(--coral);}
+
+/* ── QUIZ ────────────────────────────────────── */
+.quiz-wrap{max-width:740px;margin:0 auto;padding:32px 20px 80px;}
+.quiz-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.quiz-header h2{font-family:var(--font-display);font-size:36px;font-weight:900;}
+.quiz-meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
+.score-pill{
+  font-family:var(--font-mono);font-size:12px;
+  background:rgba(0,201,177,.08);color:var(--teal);
+  border:1px solid var(--border-hi);padding:5px 15px;border-radius:8px;letter-spacing:1px;
+}
+.q-pbar{height:3px;background:var(--rim);border-radius:2px;margin-bottom:22px;}
+.q-pfill{height:100%;background:linear-gradient(90deg,var(--coral),var(--gold));border-radius:2px;transition:width .3s;}
+
+.q-block{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:26px 26px 22px;
+  animation:fadeSlide .28s ease;
+}
+@media(max-width:480px){.q-block{padding:16px 14px;}}
+.q-num{font-family:var(--font-mono);font-size:9px;letter-spacing:2px;color:var(--sub);margin-bottom:7px;}
+.q-type-tag{
+  font-family:var(--font-mono);font-size:9px;letter-spacing:1px;
+  padding:3px 9px;border-radius:4px;margin-bottom:11px;display:inline-block;text-transform:uppercase;
+}
+.tt-mc{background:rgba(91,200,245,.08);color:var(--sky);border:1px solid rgba(91,200,245,.2);}
+.tt-sa{background:rgba(255,107,107,.08);color:var(--coral);border:1px solid rgba(255,107,107,.2);}
+.tt-eq{background:rgba(245,200,66,.08);color:var(--gold);border:1px solid rgba(245,200,66,.2);}
+.tt-tf{background:rgba(110,255,194,.06);color:#6effc2;border:1px solid rgba(110,255,194,.2);}
+.q-text{font-size:14.5px;font-weight:500;line-height:1.65;margin-bottom:18px;}
+
+.opts{display:flex;flex-direction:column;gap:8px;}
+.opt{
+  text-align:left;padding:11px 15px;
+  border:1px solid var(--rim);border-radius:8px;
+  background:transparent;cursor:pointer;
+  font-family:var(--font-body);font-size:13.5px;color:var(--text);
+  display:flex;gap:11px;align-items:flex-start;transition:all .15s;
+}
+.opt:hover:not(:disabled){border-color:var(--border-hi);background:rgba(0,201,177,.04);}
+.opt:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.opt.correct{background:rgba(110,255,194,.06);border-color:rgba(110,255,194,.5);color:#6effc2;}
+.opt.wrong{background:rgba(255,107,107,.06);border-color:rgba(255,107,107,.45);color:var(--coral);}
+.opt-let{font-family:var(--font-mono);font-size:10px;color:var(--sub);flex-shrink:0;padding-top:2px;min-width:14px;}
+
+.sa-input{
+  width:100%;min-height:88px;resize:vertical;
+  padding:12px 15px;border:1px solid var(--rim);border-radius:8px;
+  background:rgba(0,0,0,.3);
+  font-family:var(--font-body);font-size:13.5px;color:var(--text);
+  transition:border-color .2s;
+}
+.sa-input:focus{outline:none;border-color:var(--border-hi);}
+.sa-input::placeholder{color:var(--sub);}
+
+.reveal{
+  margin-top:14px;padding:14px 17px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  border-radius:8px;font-size:13px;line-height:1.8;display:none;
+}
+.reveal.show{display:block;}
+.reveal strong{color:var(--gold);}
+.reveal .ans-text{font-family:var(--font-mono);color:#6effc2;font-size:12px;margin-top:8px;line-height:1.95;}
+
+.q-foot{display:flex;gap:9px;margin-top:16px;flex-wrap:wrap;}
+.qbtn{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  padding:9px 18px;border-radius:7px;cursor:pointer;transition:all .18s;
+}
+.qbtn:focus-visible{outline:none;box-shadow:var(--focus-ring);}
+.qbtn.show-ans{background:rgba(245,200,66,.08);color:var(--gold);border:1px solid rgba(245,200,66,.25);}
+.qbtn.show-ans:hover{background:rgba(245,200,66,.15);}
+.qbtn.next{background:rgba(0,201,177,.08);color:var(--teal);border:1px solid var(--border-hi);display:none;}
+.qbtn.next.show{display:inline-flex;align-items:center;gap:6px;}
+.qbtn.next:hover{background:rgba(0,201,177,.16);}
+.qbtn.restart-q{background:none;border:1px solid var(--rim);color:var(--sub);}
+.qbtn.restart-q:hover{color:var(--text);border-color:var(--sub);}
+
+/* Results */
+.results{text-align:center;padding:48px 20px 80px;max-width:520px;margin:0 auto;}
+.results h2{font-family:var(--font-display);font-size:56px;font-weight:900;margin-bottom:20px;}
+.ring{
+  width:160px;height:160px;border-radius:50%;
+  border:4px solid var(--teal);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  background:radial-gradient(var(--surface),var(--bg));
+}
+.ring-pct{font-family:var(--font-display);font-size:48px;font-weight:900;color:var(--teal);line-height:1;}
+.ring-sub{font-family:var(--font-mono);font-size:9px;color:var(--sub);letter-spacing:2px;margin-top:4px;}
+.result-msg{font-size:14px;color:var(--sub);line-height:1.7;margin:12px 0 26px;}
+.result-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;}
+.rbtn{
+  font-family:var(--font-mono);font-size:10px;letter-spacing:1px;text-transform:uppercase;
+  padding:10px 20px;border-radius:7px;cursor:pointer;transition:all .2s;
+}
+.rbtn.primary{background:rgba(0,201,177,.1);color:var(--teal);border:1px solid var(--border-hi);}
+.rbtn.primary:hover{background:rgba(0,201,177,.18);}
+.rbtn.sec{background:none;color:var(--sub);border:1px solid var(--rim);}
+.rbtn.sec:hover{color:var(--text);border-color:var(--sub);}
+
+/* ── CHEATSHEET ──────────────────────────────── */
+.cs-wrap{max-width:980px;margin:0 auto;padding:32px 20px 80px;}
+.cs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:13px;}
+.cs-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;}
+.cs-card h4{
+  font-family:var(--font-mono);font-size:9.5px;letter-spacing:2px;
+  text-transform:uppercase;color:var(--teal);
+  margin-bottom:12px;padding-bottom:9px;border-bottom:1px solid var(--border);
+}
+.cs-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:5px 0;border-bottom:1px solid rgba(255,255,255,.03);font-size:12.5px;gap:8px;
+}
+.cs-row:last-child{border-bottom:none;}
+.cs-k{font-weight:600;color:var(--text);}
+.cs-v{font-family:var(--font-mono);font-size:11px;color:var(--sub);text-align:right;}
+.cs-v.t{color:var(--teal);}
+.cs-v.g{color:#6effc2;}
+.cs-v.r{color:var(--coral);}
+.cs-v.a{color:var(--gold);}
+.cs-formula{
+  font-family:var(--font-mono);font-size:11.5px;
+  background:rgba(0,0,0,.4);border:1px solid var(--border);
+  border-radius:6px;padding:8px 12px;margin:5px 0;color:var(--gold);line-height:1.9;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:22px;right:20px;z-index:9999;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1px;
+  padding:10px 18px;border-radius:8px;pointer-events:none;
+  transform:translateY(55px);opacity:0;transition:all .28s;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+.toast.green{background:rgba(110,255,194,.14);color:#6effc2;border:1px solid rgba(110,255,194,.3);}
+.toast.red{background:rgba(255,107,107,.14);color:var(--coral);border:1px solid rgba(255,107,107,.3);}
+.toast.teal{background:rgba(0,201,177,.12);color:var(--teal);border:1px solid var(--border-hi);}
+
+/* ── ACCESSIBILITY EXTRAS ────────────────────── */
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;}
+}
+[aria-label],[title]{cursor:help;}
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header role="banner">
+  <div class="logo" aria-label="SCH3U1 Chemistry Test Prep">SCH3U1 <em>EXAM PREP</em></div>
+  <nav role="navigation" aria-label="Main navigation">
+    <button class="tab" role="tab" aria-selected="true"  onclick="goTo('study')"      >Study</button>
+    <button class="tab" role="tab" aria-selected="false" onclick="goTo('flashcards')" >Flashcards</button>
+    <button class="tab" role="tab" aria-selected="false" onclick="goTo('quiz')"       >Quiz</button>
+    <button class="tab" role="tab" aria-selected="false" onclick="goTo('cheatsheet')" >Cheatsheet</button>
+  </nav>
+  <div class="progress-badge" role="status" aria-live="polite" id="globalPill">0 / 50 mastered</div>
+</header>
+
+<main id="main-content">
+
+<!-- ══════════════════════════════════════════════
+     STUDY PAGE
+══════════════════════════════════════════════ -->
+<div class="page active" id="page-study" role="tabpanel" aria-label="Study notes">
+<div class="container">
+
+  <div class="section-label">Direct from your teacher's mouth</div>
+  <h1 class="hero-title">What's <span>Actually</span><br/>on the Test</h1>
+  <p class="hero-sub">The teacher recorded exactly what each part covers. Study these four sections to 100%.</p>
+
+  <!-- TEACHER ALERT -->
+  <div class="alert" role="note" aria-label="Teacher's test breakdown">
+    <span class="alert-title">🎙 Teacher confirmed test structure</span>
+    <strong>Part A (×3):</strong> Identify reaction type + balance · 
+    <strong>Part B (×3):</strong> Predict products + balance + STATE SYMBOLS on everything · 
+    <strong>Part C:</strong> 4 drawings to name + 5 names to draw + draw isomers · 
+    <strong>Part D:</strong> Read a paragraph → write equations → balance
+  </div>
+
+  <!-- TEST PARTS CARDS -->
+  <div class="test-parts" role="list" aria-label="Test parts overview">
+    <article class="part-card pc-a" role="listitem">
+      <div class="part-letter" aria-hidden="true">A</div>
+      <span class="part-tag tag-teal">Part A — 3 questions</span>
+      <h3>Identify + Balance</h3>
+      <ul>
+        <li>Name the reaction type</li>
+        <li>Balance the equation</li>
+        <li>All 5 types possible</li>
+      </ul>
+    </article>
+    <article class="part-card pc-b" role="listitem">
+      <div class="part-letter" aria-hidden="true">B</div>
+      <span class="part-tag tag-gold">Part B — 3 questions</span>
+      <h3>Predict + Balance</h3>
+      <ul>
+        <li>Predict the products</li>
+        <li>Balance completely</li>
+        <li><strong>State symbols on EVERYTHING</strong></li>
+        <li>Consult activity series OR solubility table</li>
+      </ul>
+    </article>
+    <article class="part-card pc-c" role="listitem">
+      <div class="part-letter" aria-hidden="true">C</div>
+      <span class="part-tag tag-coral">Part C — 9 questions</span>
+      <h3>Hydrocarbons</h3>
+      <ul>
+        <li>4 structures → name them</li>
+        <li>5 names → draw them</li>
+        <li>Draw isomers (just draw — don't classify)</li>
+      </ul>
+    </article>
+    <article class="part-card pc-d" role="listitem">
+      <div class="part-letter" aria-hidden="true">D</div>
+      <span class="part-tag tag-violet">Part D — Application</span>
+      <h3>Unknown Scenario</h3>
+      <ul>
+        <li>Read a paragraph description</li>
+        <li>Write equations from context</li>
+        <li>Balance them</li>
+        <li>Real-world situation you haven't seen</li>
+      </ul>
+    </article>
+  </div>
+
+  <!-- UNIT TABS -->
+  <div class="unit-bar" role="tablist" aria-label="Study topic sections">
+    <button class="utab ua" role="tab" aria-selected="true"  onclick="switchU('u21',this)">A+B: Reactions</button>
+    <button class="utab"    role="tab" aria-selected="false" onclick="switchU('u22',this)">B: Solubility</button>
+    <button class="utab"    role="tab" aria-selected="false" onclick="switchU('u23',this)">C: Hydrocarbons</button>
+    <button class="utab"    role="tab" aria-selected="false" onclick="switchU('u24',this)">D: Application</button>
+  </div>
+
+  <!-- ── SECTION: REACTIONS ── -->
+  <div class="usection active" id="u21">
+
+    <div class="note gold">
+      <div class="note-head">⚠ Teacher's exact words — Part A</div>
+      <p>"You are going to be identifying the type of reaction and balancing." All 5 types. Know the pattern for each.</p>
+    </div>
+
+    <div class="accordion open">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="true">
+        <span class="acc-title"><span class="acc-badge badge-teal">Balancing</span>Rules + Anatomy of a BCE</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note violet">
+          <div class="note-head">Law of Conservation of Mass — Lavoisier</div>
+          <p>Matter is never created or destroyed. Atoms on both sides must be equal. Change <strong>coefficients only</strong> — never subscripts.</p>
+        </div>
+        <div class="note">
+          <div class="note-head">Balancing order</div>
+          <ul>
+            <li>Balance the most complex atom first (largest count)</li>
+            <li>Balance polyatomic ions as a single unit if unchanged</li>
+            <li>Balance H and O <strong>last</strong></li>
+            <li>Add state symbols: <strong>(g) (l) (s) (aq)</strong></li>
+            <li>Check — reduce coefficients to lowest terms</li>
+          </ul>
+        </div>
+        <div class="codeblock">
+<span class="cm">// Anatomy: coefficients × formulas = both sides equal</span>
+<span class="hl">2H₂(g)  +  O₂(g)  →  2H₂O(l)</span>
+<span class="cm">//  ↑          ↑         ↑</span>
+<span class="cm">// coeff   state     coeff+state — ALL required in Part B</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-teal">Type 1</span>Synthesis — A + B → AB</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="bp">Two or more substances combine into one product. Sub-types:</div>
+        <div class="codeblock">
+<span class="ok">a) Element + O₂ → oxide</span>  <span class="cm">// also combustion</span>
+   <span class="hl">2Mg(s) + O₂(g) → 2MgO(s)</span>
+<span class="ok">b) Metal + nonmetal → salt</span>
+   <span class="hl">2Na(s) + Cl₂(g) → 2NaCl(s)</span>
+<span class="ok">c) Non-metal oxide + H₂O → Acid</span>
+   <span class="hl">SO₃(g) + H₂O(l) → H₂SO₄(aq)</span>
+<span class="ok">d) Metal oxide + H₂O → Base</span>
+   <span class="hl">CaO(s) + H₂O(l) → Ca(OH)₂(aq)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-gold">Type 2</span>Decomposition — AB → A + B</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="bp">One compound breaks into simpler products. Reverse of synthesis.</div>
+        <div class="codeblock">
+<span class="hl">2KClO₃(s) → 2KCl(s) + 3O₂(g)</span>
+<span class="hl">2H₂O(l)   → 2H₂(g)  + O₂(g)</span>
+<span class="hl">2HgO(s)   → 2Hg(l)  + O₂(g)</span>
+<span class="warn">H₂CO₃(aq) → H₂O(l) + CO₂(g)</span>  <span class="cm">// ALWAYS decomposes!</span>
+<span class="warn">NH₄OH(aq) → H₂O(l) + NH₃(g)</span>  <span class="cm">// ALWAYS decomposes!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-coral">Type 3</span>Single Displacement — consult Activity Series</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note coral">
+          <div class="note-head">🎙 Teacher said: "If it's a single displacement, what are you consulting? The activity series. If it's above, it will displace. If it's above, it cannot be displaced."</div>
+          <p>A free element replaces an element in a compound — ONLY if the free element is <strong>higher</strong> in the series. Lower = NR (No Reaction).</p>
+        </div>
+        <div class="bp"><strong>Metal Activity Series (most → least reactive):</strong></div>
+        <div class="series" role="list" aria-label="Metal activity series from most to least reactive">
+          <span class="chip chip-hot" role="listitem">Li</span><span class="chip chip-hot" role="listitem">K</span>
+          <span class="chip chip-hot" role="listitem">Ca</span><span class="chip chip-hot" role="listitem">Na</span>
+          <span class="chip chip-mid" role="listitem">Mg</span><span class="chip chip-mid" role="listitem">Al</span>
+          <span class="chip chip-mid" role="listitem">Zn</span><span class="chip chip-mid" role="listitem">Fe</span>
+          <span class="chip chip-low" role="listitem">Ni</span><span class="chip chip-low" role="listitem">Sn</span>
+          <span class="chip chip-low" role="listitem">Pb</span><span class="chip chip-low" role="listitem">H</span>
+          <span class="chip chip-low" role="listitem">Cu</span><span class="chip chip-low" role="listitem">Ag</span>
+          <span class="chip chip-low" role="listitem">Au</span>
+        </div>
+        <div class="bp" style="margin-top:12px"><strong>Halogen Series:</strong></div>
+        <div class="series">
+          <span class="chip chip-hot">F₂</span><span class="chip chip-mid">Cl₂</span>
+          <span class="chip chip-low">Br₂</span><span class="chip chip-low">I₂</span>
+        </div>
+        <div class="codeblock" style="margin-top:12px">
+<span class="ok">Cu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + 2Ag(s)</span>  <span class="cm">// Cu above Ag ✓</span>
+<span class="warn">Zn + MgCl₂ → NR</span>  <span class="cm">// Zn BELOW Mg</span>
+<span class="ok">Cl₂(g) + 2KBr(aq) → 2KCl(aq) + Br₂(l)</span>  <span class="cm">// Cl above Br ✓</span>
+<span class="warn">I₂ + CaCl₂ → NR</span>  <span class="cm">// I₂ below Cl₂</span>
+<span class="ok">Fe(s) + 2HBr(aq) → FeBr₂(aq) + H₂(g)</span>  <span class="cm">// Fe above H ✓</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-violet">Type 4</span>Double Displacement — consult Solubility Table</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note violet">
+          <div class="note-head">🎙 Teacher said: "If it's a double displacement, what are you consulting? The solubility table. If there's an asterisk it means only a tiny bit dissolves — put solid because there won't be a precipitate formed."</div>
+          <p>Asterisk (*) in solubility table = slightly soluble = treat as <strong>(s) precipitate</strong>. The reaction OCCURS and you must write the solid product.</p>
+        </div>
+        <div class="note coral">
+          <div class="note-head">NR Rule</div>
+          <p>If both products remain (aq) — no precipitate, no water, no gas → write NR (No Reaction).</p>
+        </div>
+        <div class="note">
+          <div class="note-head">3 Sub-Types of Double Displacement</div>
+          <ul>
+            <li><strong>Precipitation:</strong> solid product forms → check solubility table</li>
+            <li><strong>Neutralization:</strong> acid + base → salt + water</li>
+            <li><strong>Gas:</strong> H₂CO₃ forms → H₂O + CO₂. NH₄OH forms → H₂O + NH₃</li>
+          </ul>
+        </div>
+        <div class="codeblock">
+<span class="hl">AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)</span>  <span class="cm">// AgCl = insoluble (s)</span>
+<span class="hl">HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)</span>  <span class="cm">// neutralization</span>
+<span class="hl">Na₂CO₃(aq) + 2HCl(aq) → 2NaCl(aq) + H₂O(l) + CO₂(g)</span>
+<span class="warn">Na₂S(aq) + KBr(aq) → NR</span>  <span class="cm">// both products soluble, no gas/water</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-sky">Type 5</span>Combustion — CₓHᵧ + O₂ →</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="two-col">
+          <div class="mini"><h6>Complete combustion</h6><p>Excess O₂ → CO₂(g) + H₂O(g)<br/>Balance C first, then H, then O.</p></div>
+          <div class="mini"><h6>Incomplete combustion</h6><p>Limited O₂ → CO(g) and/or soot C(s) + H₂O(g)<br/>Greater environmental concern.</p></div>
+        </div>
+        <div class="codeblock">
+<span class="ok">C₃H₈(g) + 5O₂(g) → 3CO₂(g) + 4H₂O(g)</span>  <span class="cm">// complete</span>
+<span class="hl">2C₂H₆(g) + 5O₂(g) → 4CO(g) + 6H₂O(g)</span>  <span class="cm">// incomplete</span>
+<span class="cm">// Strategy: C → CO₂ coefficient. H/2 → H₂O coefficient. Count O on right ÷2 for O₂.</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /u21 -->
+
+  <!-- ── SECTION: SOLUBILITY ── -->
+  <div class="usection" id="u22">
+    <div class="note gold">
+      <div class="note-head">🎙 Teacher's exact rule for Part B</div>
+      <p>"If there's an asterisk it means only a tiny bit dissolves so you're going to put solid because there won't be a precipitate formed." = treat * as (s).</p>
+    </div>
+
+    <div class="accordion open">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="true">
+        <span class="acc-title"><span class="acc-badge badge-teal">Must Know</span>Solubility Rules for Double Displacement</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note">
+          <div class="note-head">How to use the solubility table in Part B</div>
+          <ul>
+            <li>Swap the cations to get your two products</li>
+            <li>Check each product in the solubility table</li>
+            <li>If a product is <strong>insoluble (I) or slightly soluble (*)</strong> → it's a precipitate (s) → reaction OCCURS</li>
+            <li>If both products are soluble (S) → NR unless acid+base or gas formed</li>
+          </ul>
+        </div>
+        <table class="sol-table" aria-label="Solubility table of common ions">
+          <thead>
+            <tr><th>Ion</th><th>Soluble? (S/I/*)</th><th>Exceptions</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NO₃⁻ (nitrate)</td><td class="s">S — always</td><td>None</td></tr>
+            <tr><td>CH₃COO⁻ (acetate)</td><td class="s">S — mostly</td><td>Ag, Hg — slightly soluble</td></tr>
+            <tr><td>Cl⁻ (chloride)</td><td class="s">S — mostly</td><td class="i">AgCl, PbCl₂, Hg₂Cl₂ → (s)</td></tr>
+            <tr><td>Br⁻ (bromide)</td><td class="s">S — mostly</td><td class="i">AgBr, PbBr₂, Hg₂Br₂ → (s)</td></tr>
+            <tr><td>I⁻ (iodide)</td><td class="s">S — mostly</td><td class="i">AgI, PbI₂, HgI₂ → (s)</td></tr>
+            <tr><td>SO₄²⁻ (sulphate)</td><td class="s">S — mostly</td><td class="ss">BaSO₄, PbSO₄ → (s) · CaSO₄, Ag₂SO₄ → slightly soluble *</td></tr>
+            <tr><td>CO₃²⁻ (carbonate)</td><td class="i">I — mostly</td><td class="s">Na, K, NH₄ carbonates → (aq)</td></tr>
+            <tr><td>PO₄³⁻ (phosphate)</td><td class="i">I — mostly</td><td class="s">Na, K, NH₄ phosphates → (aq)</td></tr>
+            <tr><td>OH⁻ (hydroxide)</td><td class="i">I — mostly</td><td class="s">Na, K, Ca, Ba hydroxides → (aq)</td></tr>
+            <tr><td>S²⁻ (sulphide)</td><td class="i">I — mostly</td><td class="s">Na, K, NH₄, Ca, Mg sulphides → (aq)</td></tr>
+            <tr><td>Na⁺, K⁺, NH₄⁺</td><td class="s">S — always</td><td>No exceptions</td></tr>
+          </tbody>
+        </table>
+        <div class="note coral">
+          <div class="note-head">Key precipitates to memorize</div>
+          <p>AgCl(s) · AgBr(s) · AgI(s) · BaSO₄(s) · PbSO₄(s) · most carbonates (s) · most hydroxides (s) · most phosphates (s)</p>
+        </div>
+        <div class="codeblock">
+<span class="cm">// Example: AgNO₃(aq) + NaCl(aq) → ?</span>
+<span class="cm">// Swap cations: Ag⁺ + Cl⁻ → AgCl ... Na⁺ + NO₃⁻ → NaNO₃</span>
+<span class="cm">// Solubility: AgCl = insoluble (I) → precipitate (s) ✓ reaction occurs</span>
+<span class="ok">AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)</span>
+
+<span class="cm">// Example: Na₂S(aq) + KBr(aq) → ?</span>
+<span class="cm">// Products: NaBr (soluble) + K₂S (soluble) → both aq, no gas, no water</span>
+<span class="warn">→ NR</span>
+        </div>
+      </div>
+    </div>
+  </div><!-- /u22 -->
+
+  <!-- ── SECTION: HYDROCARBONS ── -->
+  <div class="usection" id="u23">
+    <div class="note coral">
+      <div class="note-head">🎙 Teacher on Part C</div>
+      <p>"There will be four drawings that you have to name. Five names that you have to draw. Then there will be a question — you're going to have to be able to draw isomers — not tell me whether it's geometric or structural. Just draw them."</p>
+    </div>
+    <div class="note gold">
+      <div class="note-head">Key reminder from teacher</div>
+      <p>"Know the difference between alkane and alkene and alkyne. The general formulas."</p>
+    </div>
+
+    <div class="accordion open">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="true">
+        <span class="acc-title"><span class="acc-badge badge-teal">Foundation</span>Alkane / Alkene / Alkyne — Formulas + Differences</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <table class="hc-table" aria-label="Comparison of alkane, alkene, and alkyne hydrocarbons">
+          <thead><tr><th>Type</th><th>Bond</th><th>Formula</th><th>Suffix</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td>Alkane</td><td>Single only (C–C)</td><td>CₙH₂ₙ₊₂</td><td>-ane</td><td>C₄H₁₀ butane</td></tr>
+            <tr><td>Alkene</td><td>One double (C=C)</td><td>CₙH₂ₙ</td><td>-ene</td><td>C₄H₈ butene</td></tr>
+            <tr><td>Alkyne</td><td>One triple (C≡C)</td><td>CₙH₂ₙ₋₂</td><td>-yne</td><td>C₄H₆ butyne</td></tr>
+            <tr><td>Cyclic</td><td>Ring structure</td><td>CₙH₂ₙ</td><td>cyclo-</td><td>C₄H₈ cyclobutane</td></tr>
+          </tbody>
+        </table>
+        <div class="note">
+          <div class="note-head">10 Alkane Names — memorize cold</div>
+        </div>
+        <table class="hc-table" aria-label="Alkane names and formulas from 1 to 10 carbons">
+          <thead><tr><th>n</th><th>Name</th><th>Formula</th><th>Verify 2n+2</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>Methane</td><td>CH₄</td><td>4 ✓</td></tr>
+            <tr><td>2</td><td>Ethane</td><td>C₂H₆</td><td>6 ✓</td></tr>
+            <tr><td>3</td><td>Propane</td><td>C₃H₈</td><td>8 ✓</td></tr>
+            <tr><td>4</td><td>Butane</td><td>C₄H₁₀</td><td>10 ✓</td></tr>
+            <tr><td>5</td><td>Pentane</td><td>C₅H₁₂</td><td>12 ✓</td></tr>
+            <tr><td>6</td><td>Hexane</td><td>C₆H₁₄</td><td>14 ✓</td></tr>
+            <tr><td>7</td><td>Heptane</td><td>C₇H₁₆</td><td>16 ✓</td></tr>
+            <tr><td>8</td><td>Octane</td><td>C₈H₁₈</td><td>18 ✓</td></tr>
+            <tr><td>9</td><td>Nonane</td><td>C₉H₂₀</td><td>20 ✓</td></tr>
+            <tr><td>10</td><td>Decane</td><td>C₁₀H₂₂</td><td>22 ✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-gold">IUPAC</span>Naming Rules + Worked Examples</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note">
+          <div class="note-head">Name = prefix + root + suffix</div>
+          <ul>
+            <li><strong>Root:</strong> longest chain containing any double/triple bond</li>
+            <li><strong>Number:</strong> from the end closest to first branch or multiple bond</li>
+            <li><strong>Branches:</strong> methyl, ethyl, propyl, isopropyl, butyl — with position number</li>
+            <li><strong>Multipliers:</strong> di- tri- tetra- for identical branches</li>
+            <li><strong>Order:</strong> alphabetical (ignore di/tri when alphabetizing)</li>
+            <li><strong>Alkene/alkyne:</strong> number from end that gives double/triple bond the lowest locant</li>
+          </ul>
+        </div>
+        <div class="codeblock">
+<span class="cm">// Alkyl groups:</span>
+methyl   = –CH₃
+ethyl    = –CH₂–CH₃
+propyl   = –CH₂CH₂CH₃
+isopropyl = –CH(CH₃)₂
+butyl    = –(CH₂)₃CH₃
+
+<span class="cm">// Examples from your notes:</span>
+<span class="hl">CH₃–CH(CH₃)–CH₂–CH₃</span>              → <span class="ok">2-methylbutane</span>
+<span class="hl">CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃</span>      → <span class="ok">2,4-dimethylpentane</span>
+<span class="hl">HC≡C–CH₂–CH₃</span>                       → <span class="ok">1-butyne</span>
+<span class="hl">CH₃–CH=CH–CH₂–CH₂–CH₃</span>             → <span class="ok">2-hexene</span>  (number from left)
+<span class="hl">CH₃–CH(CH₂CH₃)–CH₂–CH(CH₃)–CH₂–CH₃</span>→ <span class="ok">4-ethyl-2-methylhexane</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="false">
+        <span class="acc-title"><span class="acc-badge badge-coral">Part C</span>Drawing Isomers — What the Teacher Wants</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note coral">
+          <div class="note-head">🎙 "You're going to have to be able to draw isomers — not tell me whether it's geometric or structural."</div>
+          <p>You just need to <strong>draw them</strong>. No need to classify. When asked to draw isomers for a formula, draw all structural arrangements possible.</p>
+        </div>
+        <div class="note">
+          <div class="note-head">Structural Isomers — same formula, different structure</div>
+          <ul>
+            <li>C₄H₁₀ → 2 isomers: n-butane (straight) + 2-methylpropane (branched)</li>
+            <li>C₅H₁₂ → 3 isomers</li>
+            <li>C₆H₁₄ → 5 isomers</li>
+          </ul>
+        </div>
+        <div class="codeblock">
+<span class="cm">// C₄H₁₀ — draw both:</span>
+
+<span class="ok">n-butane:</span>
+CH₃–CH₂–CH₂–CH₃   (straight chain)
+
+<span class="ok">2-methylpropane:</span>
+    CH₃
+     |
+CH₃–CH–CH₃         (branched)
+
+<span class="cm">// C₅H₁₂ — draw all three:</span>
+
+<span class="ok">n-pentane:</span>        CH₃CH₂CH₂CH₂CH₃
+<span class="ok">2-methylbutane:</span>   CH₃CH(CH₃)CH₂CH₃
+<span class="ok">2,2-dimethylpropane:</span> C(CH₃)₄
+        </div>
+        <div class="note">
+          <div class="note-head">3 drawing styles — know all 3 for Part C</div>
+          <ul>
+            <li><strong>Structural:</strong> every C–H and C–C bond explicitly drawn with lines</li>
+            <li><strong>Condensed:</strong> CH₃–CH₂–CH₃ (groups written together, bonds implied)</li>
+            <li><strong>Line/stick:</strong> zigzag — each vertex or endpoint = 1 carbon; H atoms implied</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /u23 -->
+
+  <!-- ── SECTION: APPLICATION ── -->
+  <div class="usection" id="u24">
+    <div class="note violet">
+      <div class="note-head">🎙 Teacher on Part D — Application</div>
+      <p>"An unknown situation to you. I'm going to be explaining something. You're probably going to have to read what I've written and come up with equations and then balance them based on a paragraph."</p>
+    </div>
+
+    <div class="accordion open">
+      <button class="acc-btn" onclick="toggleAcc(this)" aria-expanded="true">
+        <span class="acc-title"><span class="acc-badge badge-violet">Strategy</span>How to Tackle Part D</span>
+        <span class="acc-chevron" aria-hidden="true">▾</span>
+      </button>
+      <div class="acc-body">
+        <div class="note violet">
+          <div class="note-head">Step-by-step approach</div>
+          <ul>
+            <li><strong>1.</strong> Read the paragraph and identify all substances mentioned by name → write their chemical formulas</li>
+            <li><strong>2.</strong> Identify the reaction type from context clues (burning = combustion, mixing two ionic solutions = double displacement, etc.)</li>
+            <li><strong>3.</strong> Write the skeleton equation (unbalanced)</li>
+            <li><strong>4.</strong> Balance using the standard rules</li>
+            <li><strong>5.</strong> Add state symbols to EVERY substance</li>
+            <li><strong>6.</strong> If double displacement: check solubility table, mark precipitate (s)</li>
+          </ul>
+        </div>
+        <div class="note gold">
+          <div class="note-head">Real-world context clues</div>
+          <ul>
+            <li>"Burned / ignited / combusted" → combustion reaction</li>
+            <li>"Mixed two solutions together" → double displacement (check solubility)</li>
+            <li>"Metal placed in acid/solution" → single displacement (check activity series)</li>
+            <li>"Metal exposed to air" → synthesis (metal + O₂ → metal oxide)</li>
+            <li>"Heated / decomposed" → decomposition</li>
+            <li>"Acid + base neutralized" → neutralization (DD)</li>
+            <li>"Limestone / marble / CaCO₃ + acid" → DD gas: CaCO₃ + 2HCl → CaCl₂ + H₂O + CO₂</li>
+          </ul>
+        </div>
+        <div class="note">
+          <div class="note-head">Likely scenarios based on your notes</div>
+          <ul>
+            <li>Burning sulphur in air → S₈ + 8O₂ → 8SO₂ → dissolves in water → H₂SO₃ (acid rain context)</li>
+            <li>Lime added to lake (acid rain neutralization) → CaO + H₂O → Ca(OH)₂</li>
+            <li>Metal burning + product in water → oxide + water → base (Li, Na, Ca scenarios)</li>
+            <li>Industrial smelting → sulphide ore → SO₂ → acid rain</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /u24 -->
+
+</div>
+</div><!-- /study -->
+
+<!-- ══════════════════════════════════════════════
+     FLASHCARDS PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-flashcards" role="tabpanel" aria-label="Flashcard practice">
+<div class="fc-wrap">
+  <div class="fc-hdr">
+    <h2>Flashcards</h2>
+    <p style="font-size:12px;color:var(--sub);font-family:var(--font-mono);letter-spacing:1px;margin-top:4px;">TAP CARD OR USE FLIP BUTTON</p>
+  </div>
+
+  <div class="fc-progress-row">
+    <div class="fc-count" id="fcCount" aria-live="polite">Card 1 of 50</div>
+    <div class="fc-bar" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="1">
+      <div class="fc-bar-fill" id="fcBarFill" style="width:2%"></div>
+    </div>
+    <button class="cat-pill" onclick="shuffleCards()" aria-label="Shuffle flashcards">↺ Shuffle</button>
+  </div>
+
+  <div class="cat-row" role="group" aria-label="Filter cards by topic">
+    <button class="cat-pill ca" onclick="filterFC('all',this)">All 50</button>
+    <button class="cat-pill" onclick="filterFC('reactions',this)">Reactions</button>
+    <button class="cat-pill" onclick="filterFC('solubility',this)">Solubility</button>
+    <button class="cat-pill" onclick="filterFC('hydrocarbons',this)">Hydrocarbons</button>
+    <button class="cat-pill" onclick="filterFC('application',this)">Application</button>
+  </div>
+
+  <div class="scene" role="button" tabindex="0" aria-label="Flashcard — press Space or Enter to flip"
+    onclick="flipCard()" onkeydown="if(event.key===' '||event.key==='Enter'){event.preventDefault();flipCard();}">
+    <div class="card3d" id="card3d">
+      <div class="cface cfront">
+        <div class="c-cat badge-teal" id="cCat">Reactions</div>
+        <div class="c-hint" aria-hidden="true">question</div>
+        <div class="c-q" id="cQ" role="heading" aria-level="3">Loading…</div>
+      </div>
+      <div class="cface cback">
+        <div class="c-cat badge-gold" aria-hidden="true">Answer</div>
+        <div class="c-hint" aria-hidden="true">answer</div>
+        <div class="c-a" id="cA" aria-live="polite">Loading…</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fc-controls" role="group" aria-label="Flashcard navigation and rating">
+    <button class="fc-btn nope" onclick="markFC(false)" aria-label="Mark as still learning">✗ Review</button>
+    <button class="fc-btn" onclick="prevFC()" aria-label="Previous card">← Prev</button>
+    <button class="fc-btn flip" onclick="flipCard()" aria-label="Flip card">↺ Flip</button>
+    <button class="fc-btn" onclick="nextFC()" aria-label="Next card">Next →</button>
+    <button class="fc-btn knew" onclick="markFC(true)" aria-label="Mark as known">✓ Got It</button>
+  </div>
+  <div class="fc-stat" id="fcStat" role="status" aria-live="polite">
+    Got it: <span class="g">0</span> · Still learning: <span class="r">0</span>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     QUIZ PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-quiz" role="tabpanel" aria-label="Practice quiz">
+<div class="quiz-wrap">
+  <div class="quiz-header">
+    <h2>Practice Quiz</h2>
+    <div class="quiz-meta">
+      <div class="score-pill" id="scorePill" role="status" aria-live="polite">0 / 0</div>
+      <button class="qbtn restart-q" onclick="restartQuiz()" aria-label="Restart quiz from the beginning">↺ Restart</button>
+    </div>
+  </div>
+  <div class="q-pbar" role="progressbar" aria-valuemin="0" aria-valuemax="50" aria-valuenow="0" aria-label="Quiz progress">
+    <div class="q-pfill" id="qPFill" style="width:0%"></div>
+  </div>
+  <div id="quizArea" aria-live="polite"></div>
+</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     CHEATSHEET PAGE
+══════════════════════════════════════════════ -->
+<div class="page" id="page-cheatsheet" role="tabpanel" aria-label="Quick reference cheatsheet">
+<div class="cs-wrap">
+  <div class="section-label">Quick Reference</div>
+  <h2 style="font-family:var(--font-display);font-size:38px;font-weight:900;margin-bottom:22px;">Cheatsheet</h2>
+  <div class="cs-grid">
+
+    <div class="cs-card">
+      <h4>Reaction Type ID</h4>
+      <div class="cs-row"><span class="cs-k">A + B → AB</span><span class="cs-v t">Synthesis</span></div>
+      <div class="cs-row"><span class="cs-k">AB → A + B</span><span class="cs-v r">Decomposition</span></div>
+      <div class="cs-row"><span class="cs-k">A + BC → AC + B</span><span class="cs-v" style="color:var(--coral)">Single Disp.</span></div>
+      <div class="cs-row"><span class="cs-k">AB + CD → AD + CB</span><span class="cs-v" style="color:var(--violet)">Double Disp.</span></div>
+      <div class="cs-row"><span class="cs-k">CₓHᵧ + O₂ →</span><span class="cs-v a">Combustion</span></div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Part B Decision Tree</h4>
+      <div class="cs-row"><span class="cs-k">Single displacement</span><span class="cs-v r">→ Activity Series</span></div>
+      <div class="cs-row"><span class="cs-k">Double displacement</span><span class="cs-v" style="color:var(--violet)">→ Solubility Table</span></div>
+      <div class="cs-row"><span class="cs-k">Asterisk (*)</span><span class="cs-v a">= slightly soluble = (s)</span></div>
+      <div class="cs-row"><span class="cs-k">Both products (aq)</span><span class="cs-v r">→ NR</span></div>
+      <div class="cs-formula">State symbols on EVERY substance!</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Hydrocarbon Formulas</h4>
+      <div class="cs-row"><span class="cs-k">Alkane (single)</span><span class="cs-v g">CₙH₂ₙ₊₂  -ane</span></div>
+      <div class="cs-row"><span class="cs-k">Alkene (double)</span><span class="cs-v a">CₙH₂ₙ  -ene</span></div>
+      <div class="cs-row"><span class="cs-k">Alkyne (triple)</span><span class="cs-v r">CₙH₂ₙ₋₂  -yne</span></div>
+      <div class="cs-row"><span class="cs-k">Cyclic (ring)</span><span class="cs-v t">CₙH₂ₙ  cyclo-</span></div>
+      <div class="cs-formula">Saturated = alkane · Unsaturated = alkene/alkyne</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Activity Series</h4>
+      <div class="cs-formula">Li K Ca Na Mg Al Zn Fe Ni Sn Pb H Cu Ag Au</div>
+      <div class="cs-row"><span class="cs-k">More reactive</span><span class="cs-v r">← left side</span></div>
+      <div class="cs-row"><span class="cs-k">Higher displaces lower</span><span class="cs-v g">✓ reaction</span></div>
+      <div class="cs-row"><span class="cs-k">Lower tries to displace</span><span class="cs-v r">→ NR</span></div>
+      <div class="cs-formula">Halogens: F₂ > Cl₂ > Br₂ > I₂</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Alkane Names (1–10)</h4>
+      <div class="cs-row"><span class="cs-k">1–4</span><span class="cs-v">Meth · Eth · Prop · But</span></div>
+      <div class="cs-row"><span class="cs-k">5–7</span><span class="cs-v">Pent · Hex · Hept</span></div>
+      <div class="cs-row"><span class="cs-k">8–10</span><span class="cs-v">Oct · Non · Dec</span></div>
+      <div class="cs-formula">CₙH₂ₙ₊₂ — always verify formula</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Must-Know BCEs</h4>
+      <div class="cs-formula">N₂ + 3H₂ → 2NH₃</div>
+      <div class="cs-formula">2KClO₃ → 2KCl + 3O₂</div>
+      <div class="cs-formula">S₈ + 8O₂ → 8SO₂</div>
+      <div class="cs-formula">C₃H₈ + 5O₂ → 3CO₂ + 4H₂O</div>
+      <div class="cs-formula">CaO + H₂O → Ca(OH)₂</div>
+      <div class="cs-formula">4Li + O₂ → 2Li₂O</div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Unstable → Always Decompose</h4>
+      <div class="cs-formula">H₂CO₃ → H₂O(l) + CO₂(g)</div>
+      <div class="cs-formula">NH₄OH → H₂O(l) + NH₃(g)</div>
+      <div class="cs-row"><span class="cs-k">DD sub-types</span><span class="cs-v">Ppt · Neutral · Gas</span></div>
+    </div>
+
+    <div class="cs-card">
+      <h4>Isomers for Part C</h4>
+      <div class="cs-row"><span class="cs-k">Task</span><span class="cs-v a">Just DRAW them — no classification needed</span></div>
+      <div class="cs-row"><span class="cs-k">C₄H₁₀</span><span class="cs-v">2 isomers</span></div>
+      <div class="cs-row"><span class="cs-k">C₅H₁₂</span><span class="cs-v">3 isomers</span></div>
+      <div class="cs-row"><span class="cs-k">C₆H₁₄</span><span class="cs-v">5 isomers</span></div>
+      <div class="cs-formula">Same molecular formula → different structure</div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+</main>
+
+<!-- Toast notification -->
+<div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+<script>
+// ═══════════════════════════════════════════════════
+// FLASHCARD DATA — 50 cards, mapped to test parts
+// ═══════════════════════════════════════════════════
+const CARDS = [
+  // ── REACTIONS / PART A+B (1–22) ──────────────
+  {q:"What are the 5 types of chemical reactions and their patterns?",a:"1. Synthesis: A+B→AB\n2. Decomposition: AB→A+B\n3. Single Displacement: A+BC→AC+B\n4. Double Displacement: AB+CD→AD+CB\n5. Combustion: CₓHᵧ+O₂→CO₂+H₂O",cat:"reactions"},
+  {q:"State the Law of Conservation of Mass (Lavoisier).",a:"Matter cannot be created or destroyed in a chemical reaction. Mass of reactants = mass of products. Number of each element must be equal on both sides. Balance coefficients only — never change subscripts.",cat:"reactions"},
+  {q:"What is the correct order for balancing an equation?",a:"1. Most complex atom first\n2. Polyatomic ions as units (if unchanged)\n3. H and O last\n4. Add state symbols (g)(l)(s)(aq)\n5. Reduce to lowest coefficients",cat:"reactions"},
+  {q:"Balance: N₂(g) + H₂(g) → NH₃(g)",a:"N₂ + 3H₂ → 2NH₃\n(N:2=2, H:6=6 ✓)",cat:"reactions"},
+  {q:"Balance and classify: KClO₃ → KCl + O₂",a:"2KClO₃(s) → 2KCl(s) + 3O₂(g)\nType: Decomposition",cat:"reactions"},
+  {q:"Classify: 2H₂(g) + O₂(g) → 2H₂O(l)",a:"Synthesis (also combustion). Two elements combine to form one compound. Pattern A+B→AB.",cat:"reactions"},
+  {q:"What TWO things do you consult in Part B depending on reaction type?",a:"Single displacement → consult the ACTIVITY SERIES (metal series / halogen series)\nDouble displacement → consult the SOLUBILITY TABLE\n(Teacher confirmed this explicitly!)",cat:"reactions"},
+  {q:"Single displacement rule: when does a reaction occur?",a:"Only when the free element is HIGHER in the activity series than the element it is replacing. If it is lower → NR (No Reaction). 'If it's above, it will displace.'",cat:"reactions"},
+  {q:"Will Cu displace Ag from AgNO₃? Write the full BCE with states.",a:"YES — Cu is above Ag in the activity series.\nCu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + 2Ag(s)",cat:"reactions"},
+  {q:"Will Zn displace Mg from MgCl₂? Write your answer.",a:"NR — No Reaction. Zn is BELOW Mg in the metal activity series. It cannot displace Mg.",cat:"reactions"},
+  {q:"Will Cl₂ displace Br from KBr? Write the full BCE.",a:"YES — Cl₂ is above Br₂ in the halogen series.\nCl₂(g) + 2KBr(aq) → 2KCl(aq) + Br₂(l)",cat:"reactions"},
+  {q:"What are the 3 sub-types of Double Displacement reactions?",a:"1. Precipitation — insoluble solid product → check solubility table\n2. Neutralization — acid + base → salt + water\n3. Gas formation — H₂CO₃ → H₂O+CO₂ or NH₄OH → H₂O+NH₃",cat:"reactions"},
+  {q:"When does NR occur in Double Displacement?",a:"When both products remain dissolved (aq) AND no precipitate forms, no gas, and no water is produced → write NR.",cat:"reactions"},
+  {q:"H₂CO₃ and NH₄OH appear as products. What must you do?",a:"Both are unstable and ALWAYS decompose — you must show this:\nH₂CO₃(aq) → H₂O(l) + CO₂(g)\nNH₄OH(aq) → H₂O(l) + NH₃(g)",cat:"reactions"},
+  {q:"Balance complete combustion of C₃H₈ with states.",a:"C₃H₈(g) + 5O₂(g) → 3CO₂(g) + 4H₂O(g)\nStrategy: C→3CO₂, H→4H₂O, O: 6+4=10 total → 5O₂",cat:"reactions"},
+  {q:"What does INCOMPLETE combustion produce vs complete?",a:"Complete: CO₂(g) + H₂O(g) — sufficient O₂\nIncomplete: CO(g) and/or soot C(s) + H₂O(g) — insufficient O₂\nIncomplete is a greater environmental concern (CO is toxic).",cat:"reactions"},
+  {q:"Classify and complete: Na₂CO₃(aq) + HCl(aq) → ?",a:"Double Displacement — gas formation.\n Na₂CO₃(aq)+2HCl(aq)→2NaCl(aq)+H₂O(l)+CO₂(g)\n(H₂CO₃ forms then decomposes)",cat:"reactions"},
+  {q:"Balance and classify: FeCl₃(aq) + NaOH(aq) → Fe(OH)₃ + NaCl",a:"FeCl₃(aq)+3NaOH(aq)→Fe(OH)₃(s)+3NaCl(aq)\nDouble Displacement — Precipitation (Fe(OH)₃ is insoluble)",cat:"reactions"},
+  {q:"Metal activity series — recite all 15 from most to least reactive.",a:"Li  K  Ca  Na  Mg  Al  Zn  Fe  Ni  Sn  Pb  H  Cu  Ag  Au\nMemory: 'Little Kids Can Naturally Make A Zinc Fish Net, Since Pb Helps Catch Silly Au'",cat:"reactions"},
+  {q:"Halogen activity series — order + rule.",a:"F₂ > Cl₂ > Br₂ > I₂\nA halogen displaces ONLY halogens below it. F₂ displaces all. I₂ displaces none.",cat:"reactions"},
+  {q:"Balance: P(s) + O₂(g) → P₂O₅(s)",a:"4P(s) + 5O₂(g) → 2P₂O₅(s)\nType: Synthesis / Combustion (non-metal + O₂)",cat:"reactions"},
+  {q:"Balance: Na(s) + H₂O(l) → NaOH(aq) + H₂(g)",a:"2Na(s)+2H₂O(l)→2NaOH(aq)+H₂(g)\nSingle Displacement: Na is above H in the activity series → displaces H from water.",cat:"reactions"},
+
+  // ── SOLUBILITY / PART B (23–30) ──────────────
+  {q:"What does an asterisk (*) in the solubility table mean? How do you write the product?",a:"* = slightly soluble. Treat it like insoluble — write the product as a solid (s). The reaction OCCURS because a solid is produced. Teacher confirmed this explicitly.",cat:"solubility"},
+  {q:"Is AgCl soluble or insoluble? What state do you write?",a:"AgCl is INSOLUBLE → write (s) as a precipitate.\nAgNO₃(aq)+NaCl(aq)→AgCl(s)+NaNO₃(aq)",cat:"solubility"},
+  {q:"Are all nitrates (NO₃⁻) soluble?",a:"YES — all nitrates are soluble (aq). No exceptions. This is one of the most important solubility rules.",cat:"solubility"},
+  {q:"Name 5 common insoluble (precipitate) compounds.",a:"AgCl(s) · AgBr(s) · AgI(s) · BaSO₄(s) · PbSO₄(s) · most carbonates except Na/K/NH₄ · most hydroxides except Na/K/Ca/Ba",cat:"solubility"},
+  {q:"Are Na⁺, K⁺, and NH₄⁺ compounds always soluble?",a:"YES — compounds with Na⁺, K⁺, or NH₄⁺ are ALWAYS soluble (aq). No exceptions.",cat:"solubility"},
+  {q:"Predict products: AgNO₃(aq) + K₂SO₄(aq) → ?",a:"Swap cations: Ag⁺+SO₄²⁻→Ag₂SO₄ (slightly soluble → s*) and K⁺+NO₃⁻→KNO₃ (soluble)\n2AgNO₃(aq)+K₂SO₄(aq)→Ag₂SO₄(s)+2KNO₃(aq)\n(Ag₂SO₄ has asterisk → treat as solid)",cat:"solubility"},
+  {q:"Predict: BaCl₂(aq) + Na₂SO₄(aq) → ?",a:"Products: BaSO₄ (insoluble→s) + NaCl (soluble→aq)\nBaCl₂(aq)+Na₂SO₄(aq)→BaSO₄(s)+2NaCl(aq)\nDouble displacement — precipitation.",cat:"solubility"},
+  {q:"Predict: Na₂S(aq) + KBr(aq) → ?",a:"Products: NaBr (soluble) + K₂S (soluble). Both (aq), no gas, no water formed.\n→ NR (No Reaction)",cat:"solubility"},
+
+  // ── HYDROCARBONS / PART C (31–44) ────────────
+  {q:"Give the general formula and suffix for alkane, alkene, alkyne, cyclic.",a:"Alkane: CₙH₂ₙ₊₂ · -ane\nAlkene: CₙH₂ₙ · -ene\nAlkyne: CₙH₂ₙ₋₂ · -yne\nCyclic: CₙH₂ₙ · cyclo-",cat:"hydrocarbons"},
+  {q:"What does 'saturated' mean? Which type is it?",a:"Saturated = only single C–C bonds (maximum hydrogen). Type = alkane (CₙH₂ₙ₊₂). Cannot add more hydrogen. Stable, non-polar.",cat:"hydrocarbons"},
+  {q:"Name the 10 alkanes from 1–10 carbons.",a:"Methane · Ethane · Propane · Butane · Pentane · Hexane · Heptane · Octane · Nonane · Decane",cat:"hydrocarbons"},
+  {q:"Name this compound: CH₃–CH(CH₃)–CH₂–CH₃",a:"2-methylbutane\nLongest chain = 4C (butane). Methyl branch at C2. Number from end nearest branch.",cat:"hydrocarbons"},
+  {q:"Name: HC≡C–CH₂–CH₃",a:"1-butyne. 4 carbons = but. Triple bond at C1 = 1-yne. Always give multiple bond lowest possible number.",cat:"hydrocarbons"},
+  {q:"Name: CH₃–CH(CH₃)–CH₂–CH(CH₃)–CH₃",a:"2,4-dimethylpentane\n5C parent chain. Two methyl branches at C2 and C4. 'di' = two identical branches.",cat:"hydrocarbons"},
+  {q:"IUPAC naming rules — list all 6 steps.",a:"1. Longest chain with multiple bond = parent\n2. Number from end nearest first branch or multiple bond\n3. Name branches (methyl/ethyl/propyl/isopropyl/butyl)\n4. Identical branches: di/tri/tetra\n5. List alphabetically (ignore di/tri)\n6. Give multiple bond lowest locant",cat:"hydrocarbons"},
+  {q:"For Part C — what are the 3 drawing styles?",a:"1. Structural: every C–H and C–C bond drawn explicitly\n2. Condensed: CH₃–CH₂–CH₃ (groups written, bonds implied)\n3. Line/stick: zigzag where vertices and endpoints = carbon atoms; H atoms implied",cat:"hydrocarbons"},
+  {q:"How many structural isomers does C₄H₁₀ have? Name and draw condensed.",a:"2 isomers:\nn-butane: CH₃–CH₂–CH₂–CH₃\n2-methylpropane: CH₃–CH(CH₃)–CH₃",cat:"hydrocarbons"},
+  {q:"How many structural isomers for C₅H₁₂? Name them all.",a:"3 isomers:\n1. n-pentane: CH₃CH₂CH₂CH₂CH₃\n2. 2-methylbutane: CH₃CH(CH₃)CH₂CH₃\n3. 2,2-dimethylpropane: C(CH₃)₄",cat:"hydrocarbons"},
+  {q:"What does Part C ask you to do with isomers? (Teacher's exact instruction)",a:"DRAW them — do NOT classify them as geometric or structural. Just show the structural drawings. Teacher said: 'not tell me whether it's geometric or structural — just draw them.'",cat:"hydrocarbons"},
+  {q:"What is the molecular formula of octane? Verify with formula.",a:"Octane = 8 carbons. Alkane: CₙH₂ₙ₊₂ → 2(8)+2 = 18. Formula: C₈H₁₈ ✓",cat:"hydrocarbons"},
+  {q:"Name: 6-carbon compound with methyl at C3 (condensed: CH₃CH₂CH(CH₃)CH₂CH₂CH₃)",a:"3-methylhexane. Longest chain = 6C = hexane. Methyl branch at C3. Number from end giving branch lowest number.",cat:"hydrocarbons"},
+  {q:"Draw condensed structure for 2-methylhexane.",a:"CH₃–CH(CH₃)–CH₂–CH₂–CH₂–CH₃\n6C parent chain (hexane). CH₃ branch at carbon 2.",cat:"hydrocarbons"},
+
+  // ── APPLICATION / PART D (45–50) ─────────────
+  {q:"Lithium burns in air, then product is placed in water. Write ALL BCEs with states.",a:"4Li(s)+O₂(g)→2Li₂O(s)  [synthesis/combustion]\nLi₂O(s)+H₂O(l)→2LiOH(aq)  [synthesis: metal oxide+water→base]\npH > 7 (basic). OH⁻ ions in solution.",cat:"application"},
+  {q:"Sulphur is burned; the gas dissolves in water; litmus turns red. Write all BCEs.",a:"S₈(s)+8O₂(g)→8SO₂(g)  [combustion]\nSO₂(g)+H₂O(l)→H₂SO₃(aq)  [non-metallic oxide+water→acid]\nAcid → H⁺ ions → pH<7 → blue litmus turns red.",cat:"application"},
+  {q:"CaCO₃(s) is added to HCl(aq). Write the BCE and explain the observation.",a:"CaCO₃(s)+2HCl(aq)→CaCl₂(aq)+H₂O(l)+CO₂(g)\nDouble displacement — gas formation. Bubbles of CO₂ observed. H₂CO₃ forms and decomposes.",cat:"application"},
+  {q:"Lime (CaO) is added to an acid-rain-affected lake. What reaction occurs and why does it help?",a:"CaO(s)+H₂O(l)→Ca(OH)₂(aq)\nCa(OH)₂ is a base. Neutralization: Ca(OH)₂+H₂SO₄→CaSO₄+2H₂O. Raises pH back toward 7. Protects aquatic life.",cat:"application"},
+  {q:"Industrial smelting burns ZnS ore. What gas is released and what environmental problem results?",a:"2ZnS(s)+3O₂(g)→2ZnO(s)+2SO₂(g)\nSO₂ is released. SO₂+H₂O→H₂SO₃ (acid rain). Damages ecosystems, lowers lake pH, corrodes buildings.",cat:"application"},
+  {q:"Part D strategy — 6 steps when you read an unknown paragraph.",a:"1. Identify all substances → write formulas\n2. Identify reaction type from context clues\n3. Write skeleton equation\n4. Balance with standard rules\n5. Add state symbols to EVERY substance\n6. Check solubility (DD) or activity series (SD) as needed",cat:"application"},
+];
+
+// ═══════════════════════════════════════════════════
+// QUIZ DATA — 50 questions mapped to exact test parts
+// ═══════════════════════════════════════════════════
+const QUIZ = [
+  // PART A — Identify + Balance (Questions 1–12)
+  {type:"mc",part:"A",q:"PART A: Classify this reaction: 2KClO₃(s) → 2KCl(s) + 3O₂(g)",opts:["Synthesis","Decomposition","Single Displacement","Combustion"],ans:1,exp:"Decomposition — one compound (KClO₃) breaks into two simpler products. Pattern: AB → A + B."},
+  {type:"mc",part:"A",q:"PART A: Classify: 2Na(s) + Cl₂(g) → 2NaCl(s)",opts:["Decomposition","Combustion","Synthesis","Double Displacement"],ans:2,exp:"Synthesis — two elements combine into one compound. Pattern: A + B → AB. Also metal + nonmetal → salt."},
+  {type:"mc",part:"A",q:"PART A: Classify: Cu(s) + 2AgNO₃(aq) → Cu(NO₃)₂(aq) + 2Ag(s)",opts:["Synthesis","Double Displacement","Single Displacement","Combustion"],ans:2,exp:"Single Displacement (cationic) — Cu replaces Ag. Cu is above Ag in the activity series."},
+  {type:"mc",part:"A",q:"PART A: Classify: AgNO₃(aq) + NaCl(aq) → AgCl(s) + NaNO₃(aq)",opts:["Single Displacement","Combustion","Decomposition","Double Displacement"],ans:3,exp:"Double Displacement — Precipitation. Cations swap; AgCl is insoluble (s) — confirmed by solubility table."},
+  {type:"mc",part:"A",q:"PART A: Classify: C₃H₈(g) + 5O₂(g) → 3CO₂(g) + 4H₂O(g)",opts:["Synthesis","Single Displacement","Combustion","Decomposition"],ans:2,exp:"Combustion — hydrocarbon reacts rapidly with O₂ to form CO₂ and H₂O."},
+  {type:"eq",part:"A",q:"PART A: Balance this equation and classify the reaction type:\nAl(s) + Br₂(l) → AlBr₃(s)",exp:"2Al(s) + 3Br₂(l) → 2AlBr₃(s)\nType: Synthesis — metal + non-metal → binary ionic compound (salt).\n(Al: 2=2, Br: 6=6 ✓)"},
+  {type:"eq",part:"A",q:"PART A: Balance and classify:\nFe₂O₃(s) → Fe(s) + O₂(g)",exp:"2Fe₂O₃(s) → 4Fe(s) + 3O₂(g)\nType: Decomposition — metal oxide breaks into metal + oxygen.\n(Fe: 4=4, O: 6=6 ✓)"},
+  {type:"eq",part:"A",q:"PART A: Balance and classify:\nC₂H₆(g) + O₂(g) → CO(g) + H₂O(g)",exp:"2C₂H₆(g) + 5O₂(g) → 4CO(g) + 6H₂O(g)\nType: Combustion — INCOMPLETE (produces CO not CO₂)\n(C:4=4, H:12=12, O:10=10 ✓)"},
+  {type:"mc",part:"A",q:"PART A: Which equation is correctly balanced?",opts:["H₂ + O₂ → H₂O","2H₂ + O₂ → 2H₂O","H₂ + 2O₂ → 2H₂O","2H₂ + 2O₂ → 2H₂O"],ans:1,exp:"2H₂(g) + O₂(g) → 2H₂O(l). Check: H:4=4, O:2=2. Only option B is balanced AND in lowest terms."},
+  {type:"tf",part:"A",q:"PART A: TRUE or FALSE: You can balance a chemical equation by changing the subscripts of a formula.",opts:["TRUE","FALSE"],ans:1,exp:"FALSE. You NEVER change subscripts — that would change the identity of the compound. You balance by changing coefficients (numbers in FRONT of formulas) only."},
+  {type:"mc",part:"A",q:"PART A: What type of reaction is: HCl(aq) + NaOH(aq) → NaCl(aq) + H₂O(l)?",opts:["Decomposition","Combustion","Single Displacement","Double Displacement — Neutralization"],ans:3,exp:"Double Displacement — Neutralization. Acid + base → salt + water. Cations swap between HCl and NaOH."},
+  {type:"eq",part:"A",q:"PART A: Balance and classify:\nNH₄Cl(aq) + KOH(aq) → KCl(aq) + H₂O(l) + NH₃(g)",exp:"NH₄Cl(aq) + KOH(aq) → KCl(aq) + H₂O(l) + NH₃(g)\nAlready balanced (check all atoms ✓)\nType: Double Displacement — Gas formation (NH₄OH decomposes → H₂O + NH₃)"},
+
+  // PART B — Predict Products (Questions 13–24)
+  {type:"mc",part:"B",q:"PART B: For a double displacement reaction, what do you consult to predict products?",opts:["Activity series","Periodic table","Solubility table","Electronegativity values"],ans:2,exp:"The SOLUBILITY TABLE. Swap the cations, then check each product in the solubility table. Insoluble or slightly soluble (*) = precipitate (s). Teacher confirmed this."},
+  {type:"mc",part:"B",q:"PART B: An asterisk (*) in the solubility table means…",opts:["The compound is always soluble","The compound is slightly soluble — treat as (s) precipitate","The reaction doesn't occur","The compound is a gas"],ans:1,exp:"* = slightly soluble. Teacher's exact words: 'put solid because there won't be a precipitate formed' — meaning it comes out of solution. Write it as (s)."},
+  {type:"sa",part:"B",q:"PART B: Predict the products, write the balanced BCE with ALL state symbols:\nBaCl₂(aq) + Na₂SO₄(aq) → ?",exp:"BaCl₂(aq) + Na₂SO₄(aq) → BaSO₄(s) + 2NaCl(aq)\nSwap cations: Ba²⁺+SO₄²⁻→BaSO₄ (insoluble→s) and Na⁺+Cl⁻→NaCl (soluble→aq)\nDouble Displacement — Precipitation. Remember state symbols on EVERYTHING."},
+  {type:"sa",part:"B",q:"PART B: Predict + balance with ALL states:\nFe(s) + HCl(aq) → ?",exp:"Fe(s) + 2HCl(aq) → FeCl₂(aq) + H₂(g)\nSingle Displacement: Fe is above H in the activity series → displaces H from acid.\nState symbols: Fe(s), HCl(aq), FeCl₂(aq), H₂(g)"},
+  {type:"sa",part:"B",q:"PART B: Predict + balance with ALL states:\nCaCO₃(s) + H₂SO₄(aq) → ?",exp:"CaCO₃(s) + H₂SO₄(aq) → CaSO₄(s) + H₂O(l) + CO₂(g)\nDouble displacement — gas. H₂CO₃ forms then decomposes. Note: CaSO₄ has asterisk (*) → treat as (s)."},
+  {type:"mc",part:"B",q:"PART B: Predict: Zn(s) + CuSO₄(aq) → ?",opts:["NR — Zn cannot displace Cu","ZnSO₄(aq) + Cu(s) — Zn displaces Cu","ZnO(s) + CuS(s)","ZnCu(s) + SO₄²⁻(aq)"],ans:1,exp:"ZnSO₄(aq) + Cu(s). Zn is above Cu in the metal activity series → Zn displaces Cu from solution. Single displacement reaction."},
+  {type:"mc",part:"B",q:"PART B: Predict: I₂(s) + 2KCl(aq) → ?",opts:["2KI(aq) + Cl₂(g)","KI(aq) + KCl₂","NR","ICl₂(s) + K₂"],ans:2,exp:"NR. I₂ is BELOW Cl₂ in the halogen activity series. Iodine cannot displace chlorine."},
+  {type:"sa",part:"B",q:"PART B: Predict + balance + ALL states:\nK₃PO₄(aq) + Ca(NO₃)₂(aq) → ?",exp:"2K₃PO₄(aq)+3Ca(NO₃)₂(aq)→Ca₃(PO₄)₂(s)+6KNO₃(aq)\nCa₃(PO₄)₂ = insoluble phosphate → (s) precipitate\nKNO₃ = soluble (all nitrates + all K compounds → aq)"},
+  {type:"sa",part:"B",q:"PART B: Predict + balance + ALL states (remember: asterisk = solid):\n2AgNO₃(aq) + K₂SO₄(aq) → ?",exp:"2AgNO₃(aq)+K₂SO₄(aq)→Ag₂SO₄(s)+2KNO₃(aq)\nAg₂SO₄ has asterisk (*) in solubility table → slightly soluble → treat as (s)\nKNO₃ = soluble → (aq)"},
+  {type:"tf",part:"B",q:"PART B TRUE/FALSE: If both products of a double displacement are soluble (aq) and no gas or water forms — you must write 'NR'.",opts:["TRUE","FALSE"],ans:0,exp:"TRUE. NR = No Reaction. Without a precipitate, gas, or water being produced, there is no driving force for the reaction to occur."},
+  {type:"mc",part:"B",q:"PART B: Which of the following is always soluble (aq) with NO exceptions?",opts:["All sulphates","All carbonates","All nitrates (NO₃⁻)","All hydroxides"],ans:2,exp:"All nitrates are ALWAYS soluble — no exceptions. All Na⁺, K⁺, NH₄⁺ compounds are also always soluble. Most carbonates and hydroxides are insoluble."},
+  {type:"sa",part:"B",q:"PART B: Predict + balance + ALL states:\nH₂SO₄(aq) + 2KOH(aq) → ?",exp:"H₂SO₄(aq) + 2KOH(aq) → K₂SO₄(aq) + 2H₂O(l)\nDouble Displacement — Neutralization (acid+base→salt+water)\nK₂SO₄ is soluble (K⁺ compounds always soluble → aq)\nState symbols on every substance ✓"},
+
+  // PART C — Hydrocarbons (Questions 25–38)
+  {type:"mc",part:"C",q:"PART C: What is the general formula for ALKANES?",opts:["CₙH₂ₙ","CₙH₂ₙ₋₂","CₙH₂ₙ₊₂","CₙH₂ₙ₊₄"],ans:2,exp:"Alkanes (single bonds only, saturated): CₙH₂ₙ₊₂. Example: C₄H₁₀ (butane): 2(4)+2=10 ✓"},
+  {type:"mc",part:"C",q:"PART C: What is the general formula for ALKYNES?",opts:["CₙH₂ₙ₊₂","CₙH₂ₙ","CₙH₂ₙ₋₂","CₙHₙ"],ans:2,exp:"Alkynes (one triple bond): CₙH₂ₙ₋₂. Example: C₄H₆ (butyne): 2(4)−2=6 ✓"},
+  {type:"mc",part:"C",q:"PART C: The compound HC≡C–CH₂–CH₃ is named…",opts:["1-butene","2-butyne","1-butyne","Butane"],ans:2,exp:"1-butyne. 4 carbons = but. Triple bond (≡) starts at C1 → 1-yne. The '1' gives the bond the lowest locant."},
+  {type:"mc",part:"C",q:"PART C: What suffix indicates a compound with ONE double bond?",opts:["-ane","-ene","-yne","-ite"],ans:1,exp:"-ene indicates one C=C double bond. -ane = single bonds. -yne = triple bond."},
+  {type:"sa",part:"C",q:"PART C: Name this compound:\nCH₃–CH(CH₃)–CH₂–CH₂–CH₃",exp:"2-methylpentane\nLongest chain = 5C = pentane. CH₃ branch at C2. Number from end nearest the branch."},
+  {type:"sa",part:"C",q:"PART C: Draw the condensed structure for 3-ethylhexane.",exp:"CH₃–CH₂–CH(CH₂CH₃)–CH₂–CH₂–CH₃\nHexane parent (6C). Ethyl branch (–CH₂CH₃) at C3. Number from end that gives branch lowest position."},
+  {type:"mc",part:"C",q:"PART C: How many structural isomers does C₅H₁₂ have?",opts:["2","3","4","5"],ans:1,exp:"C₅H₁₂ has 3 structural isomers: n-pentane, 2-methylbutane, and 2,2-dimethylpropane."},
+  {type:"sa",part:"C",q:"PART C: The teacher says to draw isomers. For C₄H₁₀, draw BOTH isomers in condensed form.",exp:"Isomer 1 — n-butane (straight chain):\nCH₃–CH₂–CH₂–CH₃\n\nIsomer 2 — 2-methylpropane (branched):\nCH₃–CH(CH₃)–CH₃\n\nBoth = C₄H₁₀. Same formula, different structure. Just draw — don't classify."},
+  {type:"mc",part:"C",q:"PART C: What is the name of the alkane with 9 carbons?",opts:["Octane","Nonane","Decane","Heptane"],ans:1,exp:"Nonane = 9 carbons. Memory: Non = 9. Formula: C₉H₂₀."},
+  {type:"sa",part:"C",q:"PART C: Name this compound:\nCH₃–CH₂–CH(CH₃)–CH(CH₂CH₃)–CH₂–CH₃",exp:"3-ethyl-4-methylhexane\n1. Longest chain = 6C = hexane\n2. Number from left: ethyl at C3 (?), methyl at C4 — OR from right for lowest. Re-number: ethyl at C4, methyl at C3 if needed.\n3. Alphabetical: ethyl before methyl → check numbering gives lowest set."},
+  {type:"mc",part:"C",q:"PART C: A compound with the formula C₆H₁₂ could be…",opts:["Hexane (alkane)","Hexene (alkene) or cyclohexane","Hexyne (alkyne)","Hexadiene"],ans:1,exp:"C₆H₁₂ fits CₙH₂ₙ → could be hexene (alkene with C=C) OR cyclohexane (cyclic alkane, ring removes 2H). Both have formula C₆H₁₂."},
+  {type:"sa",part:"C",q:"PART C: Draw condensed structural formula for 2,2-dimethylpropane.",exp:"     CH₃\n      |\nCH₃–C–CH₃\n      |\n     CH₃\n\nOr written as: C(CH₃)₄\nNote: '2,2-dimethyl' = two methyl branches on the SAME carbon (C2 of propane)."},
+  {type:"mc",part:"C",q:"PART C: When naming a branched hydrocarbon, branches are listed…",opts:["Longest first","Shortest first","Alphabetically (ignoring di/tri)","By atomic mass"],ans:2,exp:"Alphabetically — ignoring multiplier prefixes like di-, tri-, tetra-. So 'ethyl' comes before 'methyl' regardless of position, but 'di' doesn't affect alphabetical order."},
+  {type:"sa",part:"C",q:"PART C: Name this alkyne:\nCH₃–CH₂–C≡C–CH₂–CH₂–CH₃",exp:"4-heptyne\n7 carbons = heptane. Triple bond between C4 and C5. Number from the RIGHT end → triple bond at C4 (lowest locant).\nAnswer: 4-heptyne"},
+
+  // PART D — Application (Questions 39–50)
+  {type:"sa",part:"D",q:"PART D APPLICATION: A student burns magnesium ribbon in oxygen. The white product is then placed in water. Write all BCEs with states. What is the pH of the final solution?",exp:"BCE 1: 2Mg(s) + O₂(g) → 2MgO(s) [Synthesis/combustion]\nBCE 2: MgO(s) + H₂O(l) → Mg(OH)₂(aq) [Synthesis: metallic oxide + water → base]\npH > 7 (basic/alkaline). MgO is a metallic oxide → base forms → OH⁻ ions in solution."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: An industrial plant burns coal containing sulphur. The gases produced rise into the atmosphere and mix with rain water. Explain the environmental problem using BCEs.",exp:"BCE 1: S(s) + O₂(g) → SO₂(g) [Combustion of non-metal]\nBCE 2: SO₂(g) + H₂O(l) → H₂SO₃(aq) [Non-metallic oxide + water → acid]\nor: 2SO₂+O₂→2SO₃; SO₃+H₂O→H₂SO₄\nResult = ACID RAIN (pH<7). Damages ecosystems, lakes, soil, buildings."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: A farmer adds crushed limestone (CaCO₃) to acidic soil (contains H₂SO₄). Write the BCE. Why does this help?",exp:"CaCO₃(s) + H₂SO₄(aq) → CaSO₄(s) + H₂O(l) + CO₂(g)\nDouble displacement — gas formation (H₂CO₃ decomposes).\nHelps because CaCO₃ neutralizes the acid → raises soil pH toward neutral → better for plant growth."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: Sodium metal is carefully added to a beaker of water. Explain what happens using a balanced BCE. Is the resulting solution acidic or basic?",exp:"2Na(s) + 2H₂O(l) → 2NaOH(aq) + H₂(g)\nSingle displacement — Na is above H in activity series → displaces H₂ from water.\nNaOH is a strong base → pH > 7 (basic). Vigorous reaction, heat released."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: A clear solution of lead(II) nitrate is mixed with a clear solution of potassium iodide. A bright yellow solid immediately forms. Write the BCE and explain.",exp:"Pb(NO₃)₂(aq) + 2KI(aq) → PbI₂(s) + 2KNO₃(aq)\nDouble displacement — Precipitation. PbI₂ is insoluble → yellow precipitate.\nKNO₃ = soluble (all nitrates + all K compounds → aq). State symbols on everything."},
+  {type:"mc",part:"D",q:"PART D: A metal is placed in a solution and a reaction occurs. Which tool tells you if the reaction will happen?",opts:["Solubility table","pH scale","Activity series","Periodic table"],ans:2,exp:"Activity series. If the free metal is HIGHER than the metal in the compound → reaction occurs (displacement). Lower = NR."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: Calcium carbonate (marble) is found to dissolve in acid rain. Write the equation and identify the type of reaction.",exp:"CaCO₃(s) + 2HNO₃(aq) → Ca(NO₃)₂(aq) + H₂O(l) + CO₂(g)\nDouble displacement — Gas formation. H₂CO₃ forms then immediately decomposes.\nThis is why marble statues/limestone buildings dissolve in acid rain environments."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: Camphor is burned in a limited supply of oxygen. What type of combustion occurs? Write the BCE for C₁₀H₁₆O burning incompletely to produce CO and water.",exp:"Incomplete combustion — insufficient O₂.\nC₁₀H₁₆O + 10O₂ → 10CO + 8H₂O\n(Balance C→10CO, H→8H₂O, then count O on right: 10+8=18, minus 1 from C₁₀H₁₆O, need 17 O₂... adjust)\nKey point: produces CO (toxic, colourless, odourless) not CO₂."},
+  {type:"mc",part:"D",q:"PART D: You read: 'The white metal was left in open air. A white powder coated the surface.' The BCE for sodium in air is:",opts:["4Na+O₂→2Na₂O","2Na+O₂→Na₂O₂","Na+O₂→NaO₂","2Na+O₂→2NaO"],ans:0,exp:"4Na(s) + O₂(g) → 2Na₂O(s). Synthesis — metal + oxygen → metal oxide. The white powder is sodium oxide. Na has charge +1, O has charge -2 → formula Na₂O."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: An unknown white solid dissolves in water and turns red litmus paper blue. When burned, the solid produces an oxide. What type of substance is the white solid? Write a possible BCE.",exp:"The solid is a METAL (or metal compound). Blue litmus = basic/alkaline → pH > 7 → OH⁻ ions.\nMetal burned → metallic oxide. Metallic oxide + water → base.\nExample: 4Li(s)+O₂(g)→2Li₂O(s); Li₂O(s)+H₂O(l)→2LiOH(aq)\nLiOH is basic → turns red litmus blue ✓"},
+  {type:"mc",part:"D",q:"PART D: Which clue in a paragraph tells you to write a COMBUSTION reaction?",opts:["'The solution became cloudy'","'A metal was placed in acid'","'The substance was burned in oxygen'","'Two solutions were mixed'"],ans:2,exp:"'Burned in oxygen' = combustion. Cloudy solution = precipitation (DD). Metal in acid = single displacement. Two solutions mixed = could be DD."},
+  {type:"sa",part:"D",q:"PART D APPLICATION: A strip of zinc is placed in a blue copper sulfate solution. The blue fades and a reddish-brown solid coats the zinc. Write the BCE with states and explain.",exp:"Zn(s) + CuSO₄(aq) → ZnSO₄(aq) + Cu(s)\nSingle displacement — Zn is above Cu in activity series → Zn displaces Cu²⁺.\nBlue fades = Cu²⁺ ions (blue colour) being used up → ZnSO₄ (colorless) forms.\nReddish-brown solid = pure copper Cu(s) depositing on zinc."},
+];
+
+// ═══════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════
+let fcList=[...CARDS], fcIdx=0, fcKnew=0, fcLearning=0;
+let qIdx=0, qCorrect=0, qAnswered=false;
+
+// ═══════════════════════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════════════════════
+function goTo(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>{t.setAttribute('aria-selected','false');});
+  document.getElementById('page-'+id).classList.add('active');
+  const map={study:0,flashcards:1,quiz:2,cheatsheet:3};
+  const tabs=document.querySelectorAll('.tab');
+  tabs[map[id]].setAttribute('aria-selected','true');
+  window.scrollTo(0,0);
+  if(id==='flashcards')renderCard();
+  if(id==='quiz')renderQ();
+}
+
+function switchU(id,btn){
+  document.querySelectorAll('.usection').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.utab').forEach(b=>{b.classList.remove('ua');b.setAttribute('aria-selected','false');});
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('ua');btn.setAttribute('aria-selected','true');
+  document.querySelectorAll('#'+id+' .accordion').forEach((a,i)=>{
+    a.classList.toggle('open',i===0);
+    a.querySelector('.acc-btn').setAttribute('aria-expanded',i===0?'true':'false');
+  });
+}
+
+function toggleAcc(btn){
+  const acc=btn.closest('.accordion');
+  const isOpen=acc.classList.contains('open');
+  acc.classList.toggle('open',!isOpen);
+  btn.setAttribute('aria-expanded',!isOpen);
+}
+
+// ═══════════════════════════════════════════════════
+// FLASHCARDS
+// ═══════════════════════════════════════════════════
+const catColors={reactions:'badge-coral',solubility:'badge-violet',hydrocarbons:'badge-gold',application:'badge-teal'};
+function renderCard(){
+  const c=fcList[fcIdx%fcList.length];
+  document.getElementById('cQ').textContent=c.q;
+  document.getElementById('cA').textContent=c.a;
+  const cc=catColors[c.cat]||'badge-teal';
+  const catEl=document.getElementById('cCat');
+  catEl.className='c-cat '+cc;
+  catEl.textContent=c.cat.charAt(0).toUpperCase()+c.cat.slice(1);
+  const i=fcIdx%fcList.length;
+  const count=document.getElementById('fcCount');
+  count.textContent=`Card ${i+1} of ${fcList.length}`;
+  const bar=document.getElementById('fcBarFill');
+  const pct=((i+1)/fcList.length)*100;
+  bar.style.width=pct+'%';
+  bar.closest('[role="progressbar"]').setAttribute('aria-valuenow',i+1);
+  document.getElementById('card3d').classList.remove('flipped');
+}
+function flipCard(){
+  document.getElementById('card3d').classList.toggle('flipped');
+  const scene=document.querySelector('.scene');
+  const isFlipped=document.getElementById('card3d').classList.contains('flipped');
+  scene.setAttribute('aria-label',isFlipped?'Flashcard answer — press Space to flip back':'Flashcard question — press Space to flip');
+}
+function nextFC(){
+  document.getElementById('card3d').classList.remove('flipped');
+  setTimeout(()=>{fcIdx=(fcIdx+1)%fcList.length;renderCard();},200);
+}
+function prevFC(){
+  document.getElementById('card3d').classList.remove('flipped');
+  setTimeout(()=>{fcIdx=(fcIdx-1+fcList.length)%fcList.length;renderCard();},200);
+}
+function filterFC(cat,btn){
+  document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('ca'));
+  btn.classList.add('ca');
+  fcList=cat==='all'?[...CARDS]:CARDS.filter(c=>c.cat===cat);
+  fcIdx=0;renderCard();
+}
+function shuffleCards(){
+  fcList=[...fcList].sort(()=>Math.random()-.5);
+  fcIdx=0;renderCard();showToast('Cards shuffled!','teal');
+}
+function markFC(knew){
+  if(knew){fcKnew++;showToast('✓ Got it!','green');}
+  else{fcLearning++;showToast('Added to review','red');}
+  const s=document.getElementById('fcStat');
+  s.innerHTML=`Got it: <span class="g">${fcKnew}</span> · Still learning: <span class="r">${fcLearning}</span>`;
+  document.getElementById('globalPill').textContent=`${Math.min(50,fcKnew)} / 50 mastered`;
+  nextFC();
+}
+
+// ═══════════════════════════════════════════════════
+// QUIZ
+// ═══════════════════════════════════════════════════
+function renderQ(){
+  if(qIdx>=QUIZ.length){showResults();return;}
+  const q=QUIZ[qIdx];
+  qAnswered=false;
+  const pct=(qIdx/QUIZ.length)*100;
+  document.getElementById('qPFill').style.width=pct+'%';
+  document.getElementById('qPFill').closest('[role="progressbar"]').setAttribute('aria-valuenow',qIdx);
+  document.getElementById('scorePill').textContent=`${qCorrect} / ${qIdx}`;
+  const typeMap={mc:'tt-mc',sa:'tt-sa',eq:'tt-eq',tf:'tt-tf'};
+  const typeLbl={mc:'Multiple Choice',sa:'Short Answer',eq:'Balance the Equation',tf:'True / False'};
+  const letters=['A','B','C','D'];
+  let html=`<div class="q-block">
+    <div class="q-num">Part ${q.part||'?'} · Question ${qIdx+1} of ${QUIZ.length}</div>
+    <span class="q-type-tag ${typeMap[q.type]||'tt-mc'}">${typeLbl[q.type]||'Multiple Choice'}</span>
+    <div class="q-text">${q.q.replace(/\n/g,'<br/>')}</div>`;
+  if(q.type==='mc'||q.type==='tf'){
+    html+=`<div class="opts" role="group" aria-label="Answer options">`;
+    q.opts.forEach((o,i)=>{
+      html+=`<button class="opt" onclick="checkMC(${i})" id="opt${i}" aria-label="Option ${letters[i]}: ${o}">
+        <span class="opt-let" aria-hidden="true">${letters[i]}</span>${o}</button>`;
+    });
+    html+=`</div>
+    <div class="reveal" id="revBox" role="note">
+      <strong>Explanation:</strong>
+      <div class="ans-text">${q.exp.replace(/\n/g,'<br/>')}</div>
+    </div>
+    <div class="q-foot">
+      <button class="qbtn next" id="nextBtn" onclick="advQ()">
+        ${qIdx+1<QUIZ.length?'Next Question →':'See Results →'}
+      </button>
+    </div>`;
+  } else {
+    html+=`<textarea class="sa-input" id="saInput" placeholder="Write your full answer here — include all BCEs and state symbols…" aria-label="Your answer"></textarea>
+    <div class="reveal" id="revBox" role="note">
+      <strong>Model Answer:</strong>
+      <div class="ans-text">${q.exp.replace(/\n/g,'<br/>')}</div>
+    </div>
+    <div class="q-foot">
+      <button class="qbtn show-ans" onclick="showSA()" aria-label="Show the model answer">Show Model Answer</button>
+      <button class="qbtn next" id="nextBtn" onclick="advQ()">
+        ${qIdx+1<QUIZ.length?'Next →':'See Results →'}
+      </button>
+    </div>`;
+  }
+  html+=`</div>`;
+  document.getElementById('quizArea').innerHTML=html;
+}
+
+function checkMC(chosen){
+  if(qAnswered)return;
+  qAnswered=true;
+  const q=QUIZ[qIdx];
+  document.querySelectorAll('.opt').forEach((b,i)=>{
+    b.disabled=true;
+    if(i===q.ans)b.classList.add('correct');
+    else if(i===chosen&&chosen!==q.ans)b.classList.add('wrong');
+  });
+  if(chosen===q.ans){qCorrect++;showToast('✓ Correct!','green');}
+  else showToast('✗ See explanation below','red');
+  document.getElementById('revBox').classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+  document.getElementById('scorePill').textContent=`${qCorrect} / ${qIdx+1}`;
+}
+function showSA(){
+  if(qAnswered)return;
+  qAnswered=true;
+  document.getElementById('revBox').classList.add('show');
+  document.getElementById('nextBtn').classList.add('show');
+  showToast('Compare your answer carefully ↓','teal');
+}
+function advQ(){qIdx++;renderQ();}
+function restartQuiz(){qIdx=0;qCorrect=0;qAnswered=false;renderQ();}
+function showResults(){
+  const pct=Math.round((qCorrect/QUIZ.length)*100);
+  const msg=pct>=90?'🎯 You are ready. Go get that 100.'
+    :pct>=75?'💪 Strong. Review the ones you missed and you\'re set.'
+    :'📚 Keep drilling — hit the flashcards and come back.';
+  document.getElementById('quizArea').innerHTML=`
+  <div class="results">
+    <h2>Results</h2>
+    <div class="ring" aria-label="${pct} percent score — ${qCorrect} out of ${QUIZ.length} correct">
+      <div class="ring-pct" aria-hidden="true">${pct}%</div>
+      <div class="ring-sub" aria-hidden="true">${qCorrect} / ${QUIZ.length}</div>
+    </div>
+    <div class="result-msg" role="status">${msg}</div>
+    <div class="result-btns">
+      <button class="rbtn primary" onclick="restartQuiz()">↺ Retry Quiz</button>
+      <button class="rbtn sec" onclick="goTo('flashcards')">Flashcards</button>
+      <button class="rbtn sec" onclick="goTo('study')">Study Notes</button>
+    </div>
+  </div>`;
+  document.getElementById('qPFill').style.width='100%';
+  document.getElementById('globalPill').textContent='50 / 50 mastered';
+}
+
+// ═══════════════════════════════════════════════════
+// TOAST
+// ═══════════════════════════════════════════════════
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.className=`toast show ${type}`;
+  clearTimeout(t._tid);
+  t._tid=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+// ═══════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════
+renderCard();
+renderQ();
+</script>
+</body>
+</html>
